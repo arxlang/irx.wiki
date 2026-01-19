@@ -4,36 +4,34 @@
 * **License**: BSD 3-Clause: [Link to License](https://opensource.org/licenses/BSD-3-Clause)
 * **Code of Conduct**: [Code of Conduct](https://irx.arxlang.org/code_of_conduct)
 
-## Project Idea 1: Extended Data Type Support for IRx
+## Project Idea 1: Integrate IRx with Apache Arrow (C Data Interface)
 
 ### Abstract
 
-This project aims to extend IRx's capabilities by adding support for additional data types available in ASTx to LLVM-IR. The new data types to be supported include:
-- **Floating-point types:** float16, float32, and float128.
-- **Boolean type.**
-- **Integer types:** int8, int16, and int64.
-- **String type.**
-- **Void/None.**
+This project aims to integrate IRx with Apache Arrow by lowering ASTx values into Arrow-compatible memory layouts using the Arrow C Data Interface. The goal is to enable zero-copy, columnar data interoperability between IRx-generated LLVM code and external data-processing systems without linking against Arrow C++ libraries. This integration will position IRx as a columnar-aware intermediate representation suitable for analytics, data pipelines, and cross-language execution.
 
-As an optional task, the project could also explore adding support for composite types such as list, dictionary, set, and tuples to further enhance the language's expressiveness.
+
 
 ### Current State
 
-- IRx currently supports a limited set of data types (int32) for translating ASTx objects to LLVM-IR. Enhancements are needed to support a broader range of data types to increase language expressiveness and improve interoperability with various system-level operations.
+- IRx lowers ASTx literals and expressions to LLVM-native scalar types (e.g., i32, float)
+- No columnar or structured memory model exists
+- No standardized data interchange format is supported
 
 ### Tasks
 
-- [ ] Implement support for floating-point types: float16, float32, and float128.
-- [ ] Add support for the boolean type.
-- [ ] Extend integer support to include int8, int16, and int64.
-- [ ] Integrate support for the string type.
-- [ ] *(Optional)* Add support for composite types: list, dictionary, set, and tuples.
+- [ ] Introduce an Arrow-aware IR lowering path in IRx
+- [ ] Lower ASTx values into Arrow C Data Interface–compatible structures.
+- [ ] Enable zero-copy interoperability with external Arrow consumers.
+- [ ] Preserve IRx’s existing LLVM backend (no breaking changes).
 
 ### Expected Outcomes
 
-- Enhanced IRx with the ability to translate ASTx objects containing the new data types to LLVM-IR.
-- Generation of correct LLVM-IR code that accurately represents operations and data handling for the new types.
-- Blog posts for technical reports for the new implementations.
+- New Arrow-based LLVM backend for IRx.
+- Ability to emit Arrow-compatible memory from ASTx programs
+- Zero-copy interoperability with Arrow-based systems.
+- Clear separation between scalar and columnar IR lowering.
+- Documentation and blog posts describing design decisions.
 
 ### Details
 
@@ -44,7 +42,7 @@ As an optional task, the project could also explore adding support for composite
   - Basic knowledge of data type representations and operations in programming languages.
 - **Duration:** 350 hours
 - **Complexity:** Medium
-- **Potential Mentor(s):** Ivan Ogasawara, Ana Krelling, Devansh Parmar
+- **Potential Mentor(s):** Ivan Ogasawara, Yuvi Mittal
 
 ### References
 
