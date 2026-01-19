@@ -38,8 +38,8 @@ This project aims to integrate IRx with Apache Arrow by lowering ASTx values int
 - **Prerequisites:**
   - Familiarity with LLVM-IR and the llvmlite library.
   - Proficiency in Python.
-  - A solid understanding of compiler design, particularly AST manipulation.
-  - Basic knowledge of data type representations and operations in programming languages.
+  - Familiarity with Apache Arrow fundamentals.
+  - Memory layout and ABI concepts.
 - **Duration:** 350 hours
 - **Complexity:** Medium
 - **Potential Mentor(s):** Ivan Ogasawara, Yuvi Mittal
