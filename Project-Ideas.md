@@ -10,7 +10,17 @@
 
 This project aims to integrate IRx with Apache Arrow by lowering ASTx values into Arrow-compatible memory layouts using the Arrow C Data Interface. The goal is to enable zero-copy, columnar data interoperability between IRx-generated LLVM code and external data-processing systems without linking against Arrow C++ libraries. This integration will position IRx as a columnar-aware intermediate representation suitable for analytics, data pipelines, and cross-language execution.
 
+### Motivation
 
+IRx currently lowers ASTx programs into scalar LLVM-IR values, which limits interoperability with modern data systems. Apache Arrow has become the de facto standard for in-memory columnar data representation across languages and runtimes.
+
+By integrating Arrow at the IR level:
+
+- IRx can interoperate with Python (PyArrow), Rust, C/C++, and JVM ecosystems.
+- Data can be shared zero-copy across components.
+- IRx becomes suitable for analytics, vectorized execution.
+
+This project focuses on ABI-level integration via the Arrow C Data Interface, avoiding any dependency on Arrow C++ libraries.
 
 ### Current State
 
