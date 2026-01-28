@@ -8,7 +8,7 @@
 
 ### Abstract
 
-This project aims to integrate IRx with Apache Arrow by lowering ASTx values into Arrow-compatible memory layouts using the Arrow C Data Interface. The goal is to enable zero-copy, columnar data interoperability between IRx-generated LLVM code and external data-processing systems without linking against Arrow C++ libraries. This integration will position IRx as a columnar-aware intermediate representation suitable for analytics, data pipelines, and cross-language execution.
+This project integrates IRx with Apache Arrow via the Arrow C Data and C Stream Interfaces, enabling IRx to lower ASTx values into Arrow-compatible columnar memory layouts. The integration provides zero-copy, language-agnostic interoperability with the Arrow ecosystem (PyArrow, Rust Arrow, DuckDB, etc.) without introducing a dependency on Arrow C++ libraries.
 
 ### Motivation
 
@@ -52,7 +52,7 @@ This project focuses on ABI-level integration via the Arrow C Data Interface, av
   - Memory layout and ABI concepts.
 - **Duration:** 350 hours
 - **Complexity:** Medium
-- **Potential Mentor(s):** Ivan Ogasawara, Yuvi Mittal
+- **Potential Mentor(s):**  Yuvi Mittal, Ivan Ogasawara
 
 ### References
 
